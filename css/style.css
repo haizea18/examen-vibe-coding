@@ -1,72 +1,168 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: #d9d9d9;
-  font-family: "Times New Roman", serif;
-  font-size: 13px;
-  color: #777777;
-}
-
-.page {
-  background: #eeeeee;
-  border: 3px double #999999;
-}
-
-.bandeau {
-  background: #ff6600;
-  padding: 20px;
-  text-align: center;
-}
-
-.gros-titre {
-  font-family: "Comic Sans MS", cursive;
-  font-size: 30px;
-  color: #ffcc00;
-}
-
-.sous-titre {
-  font-size: 11px;
-  color: #ffe0c0;
-  font-style: italic;
-}
-
-.colonne-gauche {
-  vertical-align: top;
-  background: #cccccc;
-  padding: 10px;
-}
-
-.menu-titre {
-  font-weight: bold;
-  text-decoration: underline;
-}
-
-.colonne-droite {
-  vertical-align: top;
-  padding: 10px 20px;
-  text-align: justify;
-}
-
-.titre {
+  margin: 0;
+  background: #f0f0f0;
+  color: #5e30eb;
+  font-family: "Times New Roman", Times, serif;
   font-size: 16px;
-  font-weight: bold;
-  color: #ff6600;
-  margin-top: 15px;
-}
-
-.petit {
-  font-size: 10px;
+  line-height: 1.5;
 }
 
 a {
-  color: #999999;
+  color: #007494;
+  text-underline-offset: 0.18em;
+}
+
+a:focus-visible {
+  outline: 3px solid #5e30eb;
+  outline-offset: 3px;
+}
+
+.accueil-page .conteneur {
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
+
+.accueil-entete {
+  padding: clamp(2.5rem, 8vw, 5rem) 0 2.5rem;
+  border-bottom: 1px solid #007494;
+}
+
+.accroche-courte {
+  margin: 0 0 0.35rem;
+  color: #007494;
+  font-size: 1.1rem;
+}
+
+.accueil-entete h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.05;
+}
+
+.intro {
+  max-width: 46rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.2rem;
+}
+
+.accueil-contenu {
+  padding-block: 2rem 3rem;
+}
+
+.infos-principales {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.carte {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #007494;
+  border-radius: 0.5rem;
+}
+
+.carte h2 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+}
+
+.horaires,
+.tarifs,
+.coordonnees {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.horaires li,
+.tarifs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.65rem;
+  border-bottom: 1px solid #007494;
+}
+
+.horaires li:last-child,
+.tarifs li:last-child {
+  border-bottom: 0;
+}
+
+.horaires strong,
+.tarifs strong {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.carte p {
+  margin: 1rem 0 0;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.contact h2 {
+  margin-bottom: 0.5rem;
+}
+
+.contact address {
+  font-style: normal;
+}
+
+.contact p {
+  margin-top: 0.35rem;
+}
+
+.coordonnees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.bouton {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid #007494;
+  border-radius: 0.35rem;
+  background: #007494;
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
   text-decoration: none;
 }
 
-a:focus {
-  outline: none;
+.bouton:hover {
+  background: #005a73;
+  border-color: #005a73;
 }
 
-.pied {
-  font-size: 10px;
-  text-align: center;
-  padding: 5px;
+.bouton:focus-visible {
+  outline-color: #5e30eb;
+}
+
+@media (max-width: 42rem) {
+  .infos-principales {
+    grid-template-columns: 1fr;
+  }
+
+  .contact {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .horaires li,
+  .tarifs li {
+    gap: 0.75rem;
+  }
 }
